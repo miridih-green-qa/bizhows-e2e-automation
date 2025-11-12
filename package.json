@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "test": "npx playwright test",
-    "test:e2e": "npx playwright test"
+    "test:headed": "npx playwright test --headed",
+    "test:smoke": "npx playwright test -g \"smoke\""
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0",
+    "@playwright/test": "^1.47.0",
     "typescript": "^5.6.0",
-    "ts-node": "^10.9.2"
+    "dotenv": "^16.4.5"
   }
 }
