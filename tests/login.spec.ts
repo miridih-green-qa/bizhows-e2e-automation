@@ -18,10 +18,13 @@ test.describe('비즈하우스 로그인 테스트', () => {
     }
 
     // 로그인 진입
-    const loginTrigger = page.getByRole('button', { name: /로그인/ })
-      .or(page.getByRole('link', { name: /로그인/ }));
-    await expect(loginTrigger).toBeVisible({ timeout: 10_000 });
-    await loginTrigger.click();
+    // const loginTrigger = page.getByRole('button', { name: /로그인/ })
+    //   .or(page.getByRole('link', { name: /로그인/ }));
+    // await expect(loginTrigger).toBeVisible({ timeout: 10_000 });
+    // await loginTrigger.click();
+    const loginButton = page.locator('[data-f="BL-a45d"]');
+    await expect(loginButton).toBeVisible({ timeout: 10000 });
+    await loginButton.click();
 
     // 로그인 입력
     await page.getByRole('textbox', { name: /이메일|아이디/i }).fill(ID);
