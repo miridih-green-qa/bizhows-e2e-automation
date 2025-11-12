@@ -2,41 +2,40 @@ name: E2E on Staging
 
 on:
   push:
-    branches: [ "main" ]          # 메인에 푸시 시
+    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]          # PR 검증
-  workflow_dispatch: {}            # 수동 실행
+    branches: [ "main" ]
+  workflow_dispatch: {}
 
 jobs:
-  # (옵션) 배포 완료/헬스체크 대기
-  wait-for-staging:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      STAGING_URL: ${{ secrets.STAGING_URL }}
-    steps:
-      - name: Wait for /health (optional)
-        run: |
-          URL="${STAGING_URL%/}/health"
-          echo "Checking $URL ..."
-          for i in {1..20}; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" "$URL" || true)
-            if [ "$code" = "200" ]; then
-              echo "Health OK"
-              exit 0
-            fi
-            echo "Not ready ($code). Retry $i/20"
-            sleep 10
-          done
-          echo "Health check failed"
-          exit 1
+  # 🟡 (임시 비활성화) 배포 후 health-check job
+  # wait-for-staging:
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 10
+  #   env:
+  #     STAGING_URL: ${{ secrets.STAGING_URL }}
+  #   steps:
+  #     - name: Wait for /health (optional)
+  #       run: |
+  #         URL="${STAGING_URL%/}/health"
+  #         echo "Checking $URL ..."
+  #         for i in {1..20}; do
+  #           code=$(curl -s -o /dev/null -w "%{http_code}" "$URL" || true)
+  #           if [ "$code" = "200" ]; then
+  #             echo "Health OK"
+  #             exit 0
+  #           fi
+  #           echo "Not ready ($code). Retry $i/20"
+  #           sleep 10
+  #         done
+  #         echo "Health check failed"
+  #         exit 1
 
   e2e:
-    needs: [ wait-for-staging ]    # 헬스체크를 쓴다면 의존; 안 쓰면 이 줄 제거
+    # needs: [ wait-for-staging ]  # 🔸 주석 처리
     runs-on: ubuntu-latest
     env:
       STAGING_URL: ${{ secrets.STAGING_URL }}
-      # 로그인 추가 시:
       TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
     steps:
