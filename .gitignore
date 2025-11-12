@@ -1,0 +1,14 @@
+# OS / IDE
+.DS_Store
+*.log
+
+# Node
+node_modules/
+package-lock.json
+
+# Playwright outputs
+playwright-report/
+test-results/
+
+# Env
+.env
