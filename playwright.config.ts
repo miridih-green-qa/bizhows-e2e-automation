@@ -11,6 +11,7 @@ export default defineConfig({
   testDir: 'tests',
   retries: 0,
   timeout: 60_000,
+  reporter: [['html', { outputFolder: 'playwright-report' }]],
   use: {
     baseURL: process.env.STAGING_URL ?? 'http://ab-www.bizhows.com',
     headless: true,
