@@ -37,7 +37,7 @@ jobs:
           # 브라우저 + 우분투 의존성 설치
           npx playwright install --with-deps ${{ matrix.browser }}
 
-      # (선택) 현재 설정 출력
+      # 현재 설정 출력
       - run: node -v && npx playwright --version && echo "TZ=$TZ BROWSER=$BROWSER"
 
       - name: Run Playwright tests
