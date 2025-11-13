@@ -21,18 +21,23 @@
 //   },
 // });
 
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
+
+const STAGING_URL = process.env.STAGING_URL ?? 'https://ab-www.bizhows.com/ko';
 
 export default defineConfig({
-  // 리포트/동영상 등은 기호대로
   use: {
-    locale: 'ko-KR',            // 버튼 레이블이 영어(Log in)로 바뀌는 이슈 방지
+    baseURL: STAGING_URL,                  // / 로 이동할 때 필요(지금 코드는 절대 URL이라도 문제 없음)
+    locale: 'ko-KR',                       // 버튼 라벨 EN 변환 방지
     timezoneId: 'Asia/Seoul',
-    viewport: { width: 1440, height: 900 }, // 모바일/태블릿 반응형 메뉴 회피
+    viewport: { width: 1440, height: 900 },// 헤더 접힘(햄버거) 방지 → [data-f="BL-a45d"] 노출 보장
     ignoreHTTPSErrors: true,
-    video: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
     trace: 'retain-on-failure',
   },
+  // 필요시 테스트 타임아웃 살짝 여유
+  timeout: 30_000,
 });
+
 
