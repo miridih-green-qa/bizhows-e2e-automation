@@ -45,6 +45,7 @@ jobs:
         # run: npx playwright test --project=${{ matrix.browser }} --reporter=html
         run: npx playwright test --reporter=html
 
+
       # 실패해도 모든 산출물 남기기
       - name: Upload test-results (screenshots/trace)
         if: always()
