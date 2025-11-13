@@ -16,7 +16,8 @@ jobs:
         browser: [chromium]  # 필요시 firefox, webkit 추가
 
     env:
-      STAGING_URL: ${{ secrets.STAGING_URL }}
+      # STAGING_URL: ${{ secrets.STAGING_URL }}
+      STAGING_URL: https://ab-www.bizhows.com/ko
       TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
       PLAYWRIGHT_BROWSERS_PATH: 0
