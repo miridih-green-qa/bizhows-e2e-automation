@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 test('로그인 성공 플로우', async ({ page, context }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+
+  console.log('URL after goto:', page.url());
+  await page.screenshot({ path: 'before-nav.png', fullPage: true });
+  
   const ID = process.env.TEST_USERNAME ?? 'cp.qa.test13@miridih.com';
   const PW = process.env.TEST_PASSWORD ?? 'test1234!!';
 
