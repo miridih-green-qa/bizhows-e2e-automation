@@ -40,10 +40,11 @@ jobs:
       # 현재 설정 출력
       - run: node -v && npx playwright --version && echo "TZ=$TZ BROWSER=$BROWSER"
 
-      - name: Run Playwright tests (login2 only)
+      - name: Run Playwright tests
         # projects를 쓰는 경우에만 --project 사용
         # run: npx playwright test --project=${{ matrix.browser }} --reporter=html
-        run: npx playwright test tests/login2.spec.ts --reporter=html
+        run: npx playwright test --reporter=html
+
 
       # 실패해도 모든 산출물 남기기
       - name: Upload test-results (screenshots/trace)
