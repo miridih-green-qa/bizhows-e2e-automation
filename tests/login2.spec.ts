@@ -14,7 +14,7 @@ test('로그인 성공 플로우', async ({ page, context }) => {
     'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.6',
   });
 
-  await page.goto('https://ab-www.bizhows.com/ko', {
+  await page.goto('https://www.bizhows.com/ko', {
     waitUntil: 'domcontentloaded',
   });
 
