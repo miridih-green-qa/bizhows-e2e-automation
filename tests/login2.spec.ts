@@ -1,22 +1,24 @@
 import { test, expect } from '@playwright/test';
 
-test('로그인 성공 플로우', async ({ page, context }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
+const BASE_URL =
+  process.env.STAGING_URL ?? 'https://www.bizhows.com/ko';
 
-  console.log('URL after goto:', page.url());
-  await page.screenshot({ path: 'before-nav.png', fullPage: true });
-  
+test('로그인 성공 플로우', async ({ page, context }) => {
   const ID = process.env.TEST_USERNAME ?? 'cp.qa.test13@miridih.com';
   const PW = process.env.TEST_PASSWORD ?? 'test1234!!';
 
-  // 한국어 고정(선택)
   await context.setExtraHTTPHeaders({
     'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.6',
   });
 
-  await page.goto('https://www.bizhows.com/ko', {
+  // ✅ 한 번만, 좀 느슨한 조건으로 진입
+  await page.goto(BASE_URL, {
     waitUntil: 'domcontentloaded',
+    timeout: 60_000,
   });
+
+  console.log('URL after goto:', page.url());
+  await page.screenshot({ path: 'before-nav.png', fullPage: true });
 
 
   // 헤더 준비 준비
