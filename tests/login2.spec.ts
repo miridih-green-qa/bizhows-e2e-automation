@@ -18,7 +18,8 @@ test('로그인 성공 플로우', async ({ page, context }) => {
     waitUntil: 'domcontentloaded',
   });
 
-  // 헤더 준비
+
+  // 헤더 준비 준비
   const nav = page.locator('nav[data-f="MN-9256"]');
   await expect(nav).toBeVisible({ timeout: 10_000 });
 
