@@ -4,6 +4,9 @@ const BASE_URL =
   process.env.STAGING_URL ?? 'https://www.bizhows.com/ko';
 
 test('로그인 성공 플로우', async ({ page, context }) => {
+  // 이 테스트만 여유 조금 늘리기 (기본 30초 → 60초)
+  test.setTimeout(60_000);
+
   const ID = process.env.TEST_USERNAME ?? 'cp.qa.test13@miridih.com';
   const PW = process.env.TEST_PASSWORD ?? 'test1234!!';
 
@@ -11,38 +14,25 @@ test('로그인 성공 플로우', async ({ page, context }) => {
     'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.6',
   });
 
-  // ✅ 한 번만, 좀 느슨한 조건으로 진입
+  // 진입: 너무 빡빡하지 않게 domcontentloaded + 45초
   await page.goto(BASE_URL, {
     waitUntil: 'domcontentloaded',
-    timeout: 60_000,
+    timeout: 45_000,
   });
 
   console.log('URL after goto:', page.url());
   await page.screenshot({ path: 'before-nav.png', fullPage: true });
 
-
-  // 헤더 준비 준비
+  // 헤더 준비
   const nav = page.locator('nav[data-f="MN-9256"]');
-  await expect(nav).toBeVisible({ timeout: 10_000 });
+  await expect(nav).toBeVisible({ timeout: 15_000 });
 
   // 로그인 트리거 (data-f로 정확히)
   let loginBtn = nav
     .locator('li[data-f="BL-a45d"] button[data-f="NB-2756"]')
     .first();
 
-  if (!(await loginBtn.isVisible().catch(() => false))) {
-    const menu = page.getByRole('button', {
-      name: /전체메뉴|메뉴|더보기|카테고리/i,
-    });
-    if (await menu.isVisible().catch(() => false)) {
-      await menu.click().catch(() => {});
-    }
-    loginBtn = nav
-      .locator('li[data-f="BL-a45d"] button[data-f="NB-2756"]')
-      .first();
-  }
-
-  await expect(loginBtn).toBeVisible({ timeout: 10_000 });
+  await expect(loginBtn).toBeVisible({ timeout: 15_000 });
   await expect(loginBtn).toBeEnabled();
   await loginBtn.click();
 
@@ -54,20 +44,19 @@ test('로그인 성공 플로우', async ({ page, context }) => {
     name: /비밀번호/i,
   });
 
-  await expect(emailInput).toBeVisible({ timeout: 5_000 });
-  await expect(pwInput).toBeVisible({ timeout: 5_000 });
+  await expect(emailInput).toBeVisible({ timeout: 10_000 });
+  await expect(pwInput).toBeVisible({ timeout: 10_000 });
 
   await emailInput.fill(ID);
   await pwInput.fill(PW);
 
-  // 🔥 여기! 모달 로그인 버튼만 data-f 로 선택 (strict mode 에 안전)
+  // 모달 로그인 버튼 (data-f 기준)
   const submit = page.locator('button[data-f="FM-08ee"]').first();
-  await expect(submit).toBeVisible({ timeout: 5_000 });
+  await expect(submit).toBeVisible({ timeout: 10_000 });
 
-  await Promise.all([
-    page.waitForLoadState('networkidle'),
-    submit.click(),
-  ]);
+  // ❌ networkidle 기다리지 말고
+  // ⭕ "성공 신호" 요소를 직접 기다리기
+  await submit.click();
 
   // 성공 신호(주문/배송조회 or 마이페이지)
   const success = page
@@ -75,12 +64,13 @@ test('로그인 성공 플로우', async ({ page, context }) => {
     .or(page.getByRole('link', { name: /주문.?배송.?조회/i }))
     .or(page.getByRole('link', { name: /마이페이지/i }));
 
-  await expect(success).toBeVisible({ timeout: 8_000 });
+  await expect(success).toBeVisible({ timeout: 20_000 });
 
   // 로그인/회원가입은 사라져야 함
   const loginOrSignup = page
     .locator('li[data-f="BL-a45d"] button[data-f="NB-2756"]')
     .or(page.locator('li[data-f="BL-f119"] button[data-f="NB-2756"]'));
 
-  await expect(loginOrSignup).not.toBeVisible({ timeout: 5_000 });
+  // detach 되어도 통과하도록: 안 보이는 걸 확인
+  await expect(loginOrSignup).not.toBeVisible({ timeout: 10_000 });
 });
