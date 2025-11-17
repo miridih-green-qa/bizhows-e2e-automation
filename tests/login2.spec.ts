@@ -1,12 +1,15 @@
 import { test, expect } from '@playwright/test';
 
+
 const BASE_URL =
-  // process.env.STAGING_URL ?? 'https://www.bizhows.com/ko';
   process.env.STAGING_URL ?? 'https://ab-www.bizhows.com/ko';
 
 test('로그인 성공 플로우', async ({ page, context }) => {
 
   test.setTimeout(60_000);
+
+  console.log('URL after goto:', page.url());
+  await page.screenshot({ path: 'before-nav.png', fullPage: true });
 
   const ID = process.env.TEST_USERNAME ?? 'cp.qa.test13@miridih.com';
   const PW = process.env.TEST_PASSWORD ?? 'test1234!!';
