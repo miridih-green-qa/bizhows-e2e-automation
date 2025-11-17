@@ -1,43 +1,37 @@
-// import { defineConfig } from '@playwright/test';
-// import * as dotenv from 'dotenv';
-
-// // ✅ 로컬일 때만 .env 로드
-// if (process.env.CI !== 'true') {
-//   dotenv.config();
-// }
-
-
-// export default defineConfig({
-//   testDir: 'tests',
-//   retries: 0,
-//   timeout: 60_000,
-//   reporter: [['html', { outputFolder: 'playwright-report' }]],
-//   use: {
-//     baseURL: process.env.STAGING_URL ?? 'http://ab-www.bizhows.com',
-//     headless: true,
-//     trace: 'on-first-retry',
-//     screenshot: 'only-on-failure',
-//     video: 'retain-on-failure',
-//   },
-// });
-
 import { defineConfig } from '@playwright/test';
+import * as dotenv from 'dotenv';
+
+/**
+ * 🔹 로컬 실행일 때만 `.env` 로드
+ *    → GitHub Actions(CI=true) 환경에서는 불필요
+ */
+if (process.env.CI !== 'true') {
+  dotenv.config();
+}
 
 const STAGING_URL = process.env.STAGING_URL ?? 'https://www.bizhows.com/ko';
 
 export default defineConfig({
+  testDir: 'tests',
+
+  // 🔹 테스트 전체 타임아웃 (각 테스트별)
+  timeout: 60_000,   // 필요시 90_000으로 변경 가능
+
+  retries: 0,
+
+  // 🔹 HTML 리포트 출력
+  reporter: [['html', { outputFolder: 'playwright-report' }]],
+
   use: {
-    baseURL: STAGING_URL,                  // / 로 이동할 때 필요(지금 코드는 절대 URL이라도 문제 없음)
-    locale: 'ko-KR',                       // 버튼 라벨 EN 변환 방지
+    baseURL: STAGING_URL,                   // page.goto('/') 사용 가능
+    headless: true,
+    locale: 'ko-KR',                        // 영어 UI 방지
     timezoneId: 'Asia/Seoul',
-    viewport: { width: 1440, height: 900 },// 헤더 접힘(햄버거) 방지 → [data-f="BL-a45d"] 노출 보장
+    viewport: { width: 1440, height: 900 }, // 햄버거 메뉴 방지
     ignoreHTTPSErrors: true,
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-    trace: 'retain-on-failure',
+
+    trace: 'retain-on-failure',             // 실패 케이스 trace 저장
+    screenshot: 'only-on-failure',          // 실패 시 스크린샷
+    video: 'retain-on-failure',             // 실패 시 영상 저장
   },
-  // 필요시 테스트 타임아웃 살짝 여유
-  timeout: 30_000,
 });
-
-
