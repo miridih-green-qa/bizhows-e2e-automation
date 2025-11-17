@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 const BASE_URL =
-  process.env.STAGING_URL ?? 'https://www.bizhows.com/ko';
+  // process.env.STAGING_URL ?? 'https://www.bizhows.com/ko';
+  process.env.STAGING_URL ?? 'https://ab-www.bizhows.com/ko';
 
 test('로그인 성공 플로우', async ({ page, context }) => {
-  // 이 테스트만 여유 조금 늘리기 (기본 30초 → 60초)
+
   test.setTimeout(60_000);
 
   const ID = process.env.TEST_USERNAME ?? 'cp.qa.test13@miridih.com';
@@ -14,7 +15,7 @@ test('로그인 성공 플로우', async ({ page, context }) => {
     'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.6',
   });
 
-  // 진입: 너무 빡빡하지 않게 domcontentloaded + 45초
+  // 너무 빡빡하지 않게 domcontentloaded + 45초
   await page.goto(BASE_URL, {
     waitUntil: 'domcontentloaded',
     timeout: 45_000,
