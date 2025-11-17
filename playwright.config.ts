@@ -23,7 +23,7 @@
 
 import { defineConfig } from '@playwright/test';
 
-const STAGING_URL = process.env.STAGING_URL ?? 'https://ab-www.bizhows.com/ko';
+const STAGING_URL = process.env.STAGING_URL ?? 'https://www.bizhows.com/ko';
 
 export default defineConfig({
   use: {
